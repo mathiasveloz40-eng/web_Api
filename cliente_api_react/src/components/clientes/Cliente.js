@@ -26,7 +26,7 @@ const Cliente = ({ cliente }) => {
                 })
                 if (res.ok) {
                     alert('cliente eliminado con exito')
-                    navigate('/clientes')
+                    navigate('/')
                 }
                 else {
                     alert('no se pudo eliminar')

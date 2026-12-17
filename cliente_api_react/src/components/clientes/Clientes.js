@@ -1,8 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState , useContext} from "react";
 import Cliente from "./Cliente";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { CRMContext } from "../../context/crmContext";
+
 const Clientes = () => {
     const [clientes, guardarClientes] = useState([])
+    const [auth, guardarAuth] = useContext(CRMContext)
+    const navigate = useNavigate()
+    
     const consultarApi = async () => {
         try {
             const response = await fetch('http://localhost:5000/clientes')
@@ -16,14 +21,23 @@ const Clientes = () => {
     }
 
     useEffect(() => {
-        consultarApi()
+        if (auth.token != '') {
+            consultarApi()
+        } else {
+            navigate('/login')
+        }
     }, [])
+
+    if(!auth.auth){
+        navigate('/login')
+    }
+
     return (
         <>
             <h1>Clientes</h1>
             <Link to={'/clientes/nuevo'} className="btn btn-verde nvo-cliente">
-            <i className="fas fa-plus-circle"></i>
-            Nuevo cliente</Link>
+                <i className="fas fa-plus-circle"></i>
+                Nuevo cliente</Link>
             <ul>
                 {clientes.map(cliente => (
                     <Cliente cliente={cliente} />

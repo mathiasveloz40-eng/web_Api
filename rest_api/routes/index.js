@@ -8,6 +8,7 @@ const cliente_nuevo = require ('../controles/cliente_controlador')
 const actualizar_cliente = require('../controles/cliente_controlador')
 const pedidos_controlador = require('../controles/pedidos_controlador')
 const producto_controlador = require('../controles/producto_controlador')
+const usuario_controlador = require('../controles/usuario_controlador')
 module.exports=function(){
     router.get("/clientes", cliente_controlador.mostrar_clientes);
 
@@ -37,5 +38,11 @@ module.exports=function(){
 
     router.put("/productos/:idProducto" , producto_controlador.subirArchivo, producto_controlador.actualizar_producto)
 
+    // creacion de usuarios
+    router.post('/crear-usuario', usuario_controlador.registrar_usuario)
+
+    router.post('/autentificar-usuario', usuario_controlador.autentificarUsuario)
+
     return router;
 };
+

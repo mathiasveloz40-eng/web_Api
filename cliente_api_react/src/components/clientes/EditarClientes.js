@@ -51,7 +51,7 @@ const EditarCliente = () => {
             const data = await res.json()
             if (res.ok) {
                 alert('cliente editado correctamente ' + data.mensaje)
-                navigate('/clientes')
+                navigate('/')
             } else {
                 alert('No se pudo editar cliente')
             }
